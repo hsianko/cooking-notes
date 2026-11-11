@@ -682,6 +682,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
 <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
 <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
@@ -693,7 +694,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
   <div class="header-row">
     <div class="logo" style="color:var(--rust);"><svg class="i" style="width:22px;height:22px;" aria-hidden="true"><use href="#i-book"/></svg></div>
     <div style="flex:1;">
-      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.13</button></h1>
+      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.15</button></h1>
       <p class="subtitle" id="subtitleText">今天也要好好過生活</p>
       <p class="clock" id="clockText"></p>
     </div>
@@ -1182,6 +1183,9 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
     <div class="settings-section">
       <div class="settings-section-title">資料管理</div>
       <button class="checkout-btn" id="exportDataBtn" style="margin-bottom:10px;"><span class="btn-ic"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span>匯出資料備份</button>
+      <div id="lastBackupText" style="font-size:12px; color:var(--muted); margin:-2px 2px 10px;"></div>
+      <button class="checkout-btn" id="importDataBtn" style="margin-bottom:10px;"><span class="btn-ic"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span>從備份檔還原</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
       <button class="settings-danger-btn" id="clearLocalDataBtn"><span class="btn-ic"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></span>清除本機資料</button>
     </div>
   </div>
@@ -1271,6 +1275,25 @@ function showToast(msg){
 
 /* ============ 版本紀錄 ============ */
 const CHANGELOG = [
+  {
+    version: 'v7.15',
+    date: '2026-11-11',
+    changes: [
+      '外食紀錄、貓咪、喵喵照顧紀錄、排程與照顧類型，新增/修改/刪除時會自動同步備份到雲端試算表',
+      '「從雲端還原資料」現在也會還原外食與喵喵的資料（貓咪的大頭照不放在試算表，請用備份檔保存）',
+      '需要先在試算表的程式（Apps Script）加入新增的程式並重新部署，同步才會生效',
+    ],
+  },
+  {
+    version: 'v7.14',
+    date: '2026-11-11',
+    changes: [
+      '「匯出資料備份」改為備份全部資料，包含貓咪與大頭照、照顧紀錄、排程、外食、鉤織與各項設定',
+      '新增「從備份檔還原」：選擇先前匯出的備份檔，即可把資料放回手機，換手機或重新加入主畫面都能使用',
+      '設定頁顯示上次匯出備份的日期，提醒定期備份',
+      '也能讀取舊版匯出的備份檔',
+    ],
+  },
   {
     version: 'v7.13',
     date: '2026-11-04',
@@ -1711,7 +1734,7 @@ document.getElementById('verBadgeBtn').addEventListener('click', ()=>{
 });
 document.getElementById('closeVerBtn').addEventListener('click', ()=> verModal.classList.remove('show'));
 document.getElementById('restoreCloudBtn').addEventListener('click', ()=>{
-  const ok = confirm('這會用雲端試算表的資料覆蓋目前手機上的所有紀錄（料理、記帳、採買、待辦），確定要還原嗎？');
+  const ok = confirm('這會用雲端試算表的資料覆蓋目前手機上的所有紀錄（料理、記帳、採買、待辦、外食、喵喵），確定要還原嗎？');
   if(ok) restoreFromCloud();
 });
 document.getElementById('enableNotifyBtn').addEventListener('click', async ()=>{
@@ -2071,6 +2094,29 @@ function syncTodosToCloud(){
   }).catch(()=>{ /* 離線或連線失敗時，資料仍保留在本機，之後可再補送 */ });
 }
 
+function syncDiningToCloud(){
+  fetch(SHEET_API_URL, {
+    method:'POST',
+    body: JSON.stringify({ token: SHEET_TOKEN, type:'dining_sync', items: dining })
+  }).catch(()=>{ /* 離線或連線失敗時，資料仍保留在本機 */ });
+}
+
+let _catSyncTimer = null;
+function syncCatsToCloud(){
+  // 貓咪、照顧紀錄、排程常常連續儲存好幾次，稍等一下合併成一次送出
+  clearTimeout(_catSyncTimer);
+  _catSyncTimer = setTimeout(()=>{
+    fetch(SHEET_API_URL, {
+      method:'POST',
+      body: JSON.stringify({
+        token: SHEET_TOKEN, type:'cat_sync',
+        cats: cats.map(c=>({ id:c.id, name:c.name, color:c.color||'' })),   // 大頭照太大，不放進試算表
+        types: groomTypes, logs: groomLogs, schedules: groomSchedules
+      })
+    }).catch(()=>{ /* 離線或連線失敗時，資料仍保留在本機 */ });
+  }, 800);
+}
+
 async function restoreFromCloud(){
   showToast('從雲端讀取資料中...');
   try {
@@ -2102,7 +2148,30 @@ async function restoreFromCloud(){
       saveTodos();
     }
 
+    // 外食與喵喵：雲端有資料才覆蓋（避免雲端還是空的時把手機資料清掉）
+    if(Array.isArray(data.dining) && data.dining.length){
+      dining = data.dining.map(d=>({ id:String(d.id), date:String(d.date||'').slice(0,10), name:d.name, note:d.note||'' }));
+      saveDining();
+    }
+    if(Array.isArray(data.cats) && data.cats.length){
+      cats = data.cats.map(c=>{
+        const old = cats.find(x=>x.id===String(c.id));
+        return { id:String(c.id), name:c.name, color:c.color||'#999999', avatar: old ? old.avatar : undefined };
+      });
+      saveCats();
+    }
+    if(Array.isArray(data.groomTypes) && data.groomTypes.length){ groomTypes = data.groomTypes.map(String); saveGroomTypes(); }
+    if(Array.isArray(data.groomLogs) && data.groomLogs.length){
+      groomLogs = data.groomLogs.map(l=>({ id:String(l.id), date:String(l.date||'').slice(0,10), catId:String(l.catId), type:l.type, note:l.note||'', batchId:l.batchId||null }));
+      saveGroomLogs();
+    }
+    if(Array.isArray(data.groomSchedules) && data.groomSchedules.length){
+      groomSchedules = data.groomSchedules.map(x=>({ id:String(x.id), catId:String(x.catId), type:x.type, intervalDays:Number(x.intervalDays) }));
+      saveGroomSchedules();
+    }
+
     renderRecipes(); renderShopping(); renderCategoryChips(); renderExpenses(); renderTodos(); renderReminders();
+    renderDining(); renderCatCalendar(); renderCatDayDetail(); renderCatReminders(); renderHome();
     showToast('已從雲端還原資料');
   } catch(err){
     showToast('還原失敗，請確認網路連線');
@@ -2972,10 +3041,10 @@ let selectedLogCatIds = [];
 let selectedLogTypes = [];
 let editingGroupLogIds = [];
 
-function saveCats(){ localStorage.setItem(STORAGE_CATS, JSON.stringify(cats)); }
-function saveGroomTypes(){ localStorage.setItem(STORAGE_GROOM_TYPES, JSON.stringify(groomTypes)); }
-function saveGroomLogs(){ localStorage.setItem(STORAGE_GROOM_LOGS, JSON.stringify(groomLogs)); }
-function saveGroomSchedules(){ localStorage.setItem(STORAGE_GROOM_SCHEDULES, JSON.stringify(groomSchedules)); }
+function saveCats(){ localStorage.setItem(STORAGE_CATS, JSON.stringify(cats)); syncCatsToCloud(); }
+function saveGroomTypes(){ localStorage.setItem(STORAGE_GROOM_TYPES, JSON.stringify(groomTypes)); syncCatsToCloud(); }
+function saveGroomLogs(){ localStorage.setItem(STORAGE_GROOM_LOGS, JSON.stringify(groomLogs)); syncCatsToCloud(); }
+function saveGroomSchedules(){ localStorage.setItem(STORAGE_GROOM_SCHEDULES, JSON.stringify(groomSchedules)); syncCatsToCloud(); }
 
 function catTargetYm(){
   const d = new Date();
@@ -3398,7 +3467,7 @@ function renderCatHomeCard(){
 const STORAGE_DINING = 'xiaorizi-dining';
 let dining = [];
 try{ dining = JSON.parse(localStorage.getItem(STORAGE_DINING) || '[]'); }catch(e){ dining = []; }
-function saveDining(){ try{ localStorage.setItem(STORAGE_DINING, JSON.stringify(dining)); }catch(e){} }
+function saveDining(){ try{ localStorage.setItem(STORAGE_DINING, JSON.stringify(dining)); }catch(e){} syncDiningToCloud(); }
 function dEsc(t){ return String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function dParse(str){ const a = str.split('-').map(Number); return new Date(a[0], a[1]-1, a[2]); }
 function dDaysAgo(str){ return Math.round((dParse(todayStr()) - dParse(str)) / 86400000); }
@@ -3914,11 +3983,23 @@ function renderManageList(containerId, list, handlers){
 }
 
 /* ---- 資料匯出 / 清除 ---- */
+const STORAGE_LAST_BACKUP = 'xiaorizi-last-backup';
+function isAppKey(k){ return k.indexOf('xiaorizi-')===0 || k.indexOf('zaobian-')===0; }
+function renderLastBackup(){
+  const el = document.getElementById('lastBackupText');
+  if(!el) return;
+  let t = null; try{ t = localStorage.getItem(STORAGE_LAST_BACKUP); }catch(e){}
+  el.textContent = t ? '上次匯出備份：'+t : '還沒有匯出過備份，建議定期匯出';
+}
+renderLastBackup();
 document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
-  const backup = {
-    exportedAt: new Date().toISOString(),
-    recipes, shopping, expenses, todos, categories, payments, dining,
-  };
+  // 備份「全部」本機資料（含貓咪、照顧紀錄、外食、鉤織、各項設定）
+  const ls = {};
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(isAppKey(k) && k!==STORAGE_LAST_BACKUP) ls[k] = localStorage.getItem(k);
+  }
+  const backup = { app:'xiaorizi', format:2, exportedAt:new Date().toISOString(), ls };
   const json = JSON.stringify(backup, null, 2);
   const fileName = '小日子備份_' + todayStr() + '.json';
   try {
@@ -3926,6 +4007,8 @@ document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
       const file = new File([json], fileName, { type:'application/json' });
       if(navigator.canShare({ files:[file] })){
         await navigator.share({ files:[file], title:'小日子資料備份' });
+        try{ localStorage.setItem(STORAGE_LAST_BACKUP, todayStr()); }catch(e){}
+        renderLastBackup();
         return;
       }
     }
@@ -3938,6 +4021,42 @@ document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
   a.href = url; a.download = fileName;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  try{ localStorage.setItem(STORAGE_LAST_BACKUP, todayStr()); }catch(e){}
+  renderLastBackup();
+});
+
+/* ---- 從備份檔還原 ---- */
+document.getElementById('importDataBtn').addEventListener('click', ()=>{
+  document.getElementById('importFileInput').click();
+});
+document.getElementById('importFileInput').addEventListener('change', (e)=>{
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    let data;
+    try{ data = JSON.parse(reader.result); }catch(err){ showToast('檔案格式不正確'); return; }
+    const set = {};
+    if(data && data.ls && typeof data.ls==='object'){
+      Object.keys(data.ls).forEach(k=>{ if(isAppKey(k) && typeof data.ls[k]==='string') set[k] = data.ls[k]; });
+    } else if(data && (data.recipes || data.expenses || data.todos)){
+      // 舊版備份檔（只有料理、記帳、採買、待辦、外食）
+      const map = { recipes:STORAGE_RECIPES, shopping:STORAGE_SHOPPING, expenses:STORAGE_EXPENSES, todos:STORAGE_TODOS, categories:STORAGE_CATEGORIES, payments:STORAGE_PAYMENTS, dining:STORAGE_DINING };
+      Object.keys(map).forEach(k=>{ if(data[k]!==undefined) set[map[k]] = JSON.stringify(data[k]); });
+    }
+    const n = Object.keys(set).length;
+    if(n===0){ showToast('這不是小日子的備份檔'); return; }
+    const when = data.exportedAt ? '（備份時間：'+String(data.exportedAt).slice(0,10)+'）' : '';
+    if(!confirm('這會用備份檔的內容覆蓋目前手機上的所有資料'+when+'，確定要還原嗎？')) return;
+    try{
+      Object.keys(set).forEach(k=>localStorage.setItem(k, set[k]));
+    }catch(err){ showToast('還原失敗：手機儲存空間不足'); return; }
+    showToast('已還原，重新載入中…');
+    setTimeout(()=>location.reload(), 700);
+  };
+  reader.onerror = ()=>showToast('讀取檔案失敗');
+  reader.readAsText(f);
 });
 
 document.getElementById('clearLocalDataBtn').addEventListener('click', ()=>{
