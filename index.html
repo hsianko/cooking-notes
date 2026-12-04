@@ -263,6 +263,47 @@ textarea.field{ min-height:56px; resize:vertical; }
 .dine-count{ font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px; white-space:nowrap; }
 .dine-hint{ font-size:12.5px; color:var(--rust); margin-top:8px; min-height:18px; font-weight:600; }
 .dine-tag{ display:inline-block; margin-left:6px; padding:0 7px; border-radius:10px; background:var(--rustSoft); color:var(--rust); font-size:11px; font-weight:700; }
+.wh-blue{ background:var(--blueBg); }
+.wh-sub{ font-size:13px; color:var(--muted); margin:6px 0 8px; line-height:1.6; }
+.wh-box{ position:relative; width:min(340px,100%); aspect-ratio:1; margin:16px auto 0; }
+#whCanvas{ width:100%; height:100%; display:block; }
+.wh-pointer{ position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:44px; z-index:3; }
+.wh-hub{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:27%; aspect-ratio:1; border-radius:50%; z-index:2; background:var(--card); border:2px solid var(--cardBorder); color:var(--ink); font-family:inherit; font-weight:800; font-size:clamp(16px,4.6vw,21px); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; padding:0; }
+.wh-hub small{ font-size:.5em; letter-spacing:.2em; color:var(--muted); }
+.wh-hub:disabled{ opacity:.5; }
+.wh-btn{ font-family:inherit; font-weight:700; font-size:14px; color:var(--ink); background:var(--field); border:1.5px solid var(--cardBorder); border-radius:12px; padding:8px 14px; cursor:pointer; }
+.wh-btn.green{ background:var(--sageBg); }
+.wh-btn.yellow{ background:var(--orangeSoft); }
+.wh-btn.wide{ width:100%; }
+.wh-btn:disabled{ opacity:.5; }
+.wh-add{ display:flex; gap:8px; margin:10px 0 12px; }
+.wh-add .field{ flex:1; min-width:0; width:auto; margin:0; }
+.wh-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.wh-chip{ display:inline-flex; align-items:center; gap:6px; padding:5px 6px 5px 12px; font-size:14px; background:var(--field); border:1.5px solid var(--cardBorder); border-radius:999px; cursor:pointer; user-select:none; }
+.wh-chip .dot{ width:11px; height:11px; border-radius:50%; border:1.5px solid #3b3735; flex:none; }
+.wh-chip.off{ border-style:dashed; color:var(--muted); text-decoration:line-through; background:transparent; }
+.wh-chip.off .dot{ opacity:.35; }
+.wh-chip .vis{ display:inline-block; font-size:11px; font-weight:700; color:var(--rust); }
+.wh-chip .x{ border:none; background:var(--pillBg); color:var(--ink); width:22px; height:22px; border-radius:50%; font-size:14px; line-height:1; cursor:pointer; font-family:inherit; padding:0; flex:none; }
+.wh-foot{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; font-size:13px; color:var(--muted); }
+.wh-bt{ display:flex; gap:8px; }
+.wh-divider{ height:0; border-top:1.5px dashed var(--cardBorder); margin:16px 0 12px; }
+.wh-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; font-size:14px; }
+.wh-history{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:8px 0 0; padding:0; }
+.wh-history li{ font-size:14px; padding:4px 12px; background:var(--field); border:1.5px solid var(--cardBorder); border-radius:999px; }
+.wh-history li:first-child{ background:var(--sageBg); }
+.wh-empty{ font-size:13px; color:var(--muted); margin-top:8px; }
+.wh-overlay{ position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.35); padding:24px; }
+.wh-overlay.show{ display:flex; }
+.wh-result{ position:relative; width:100%; max-width:340px; text-align:center; background:var(--card); border:1px solid var(--cardBorder); border-radius:26px; padding:26px 22px; animation:whPop .5s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes whPop{ 0%{ transform:scale(.4); opacity:0; } 100%{ transform:scale(1); opacity:1; } }
+.wh-tag{ display:inline-block; font-size:13px; font-weight:700; padding:3px 14px; background:var(--sageBg); color:var(--sageDark); border-radius:999px; }
+.wh-badge{ width:96px; height:96px; margin:14px auto 4px; border-radius:50%; background:#FFFCF4; display:flex; align-items:center; justify-content:center; }
+.wh-badge svg{ width:74px; height:74px; }
+.wh-food{ font-size:clamp(30px,9vw,42px); font-weight:800; line-height:1.25; margin:4px 0 6px; word-break:break-all; }
+.wh-msg{ font-size:14px; color:var(--muted); margin-bottom:18px; }
+.wh-rbtns{ display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+.wh-confetti{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:75; }
 .month-nav{ display:flex; align-items:center; gap:8px; }
 .month-nav-btn{ border:none; background:var(--rustSoft); color:var(--rust); width:26px; height:26px; border-radius:8px; font-size:13px; cursor:pointer; }
 .month-nav-btn:disabled{ opacity:0.35; }
@@ -590,6 +631,26 @@ html[data-theme="sticker"] .dine-row:last-child{ border-bottom:none; }
 html[data-theme="sticker"] .dine-chip{ background:#F6D27A; color:var(--ink); border:2px solid var(--ink); }
 html[data-theme="sticker"] .dine-tag{ background:#F2A497; color:var(--ink); border:2px solid var(--ink); }
 html[data-theme="sticker"] .dine-hint{ color:var(--ink); }
+/* v7.16 晚餐轉盤 */
+html[data-theme="sticker"] .wh-blue{ background:#E6F2F8; }
+html[data-theme="sticker"] .wh-hub{ background:#fff; border:3px solid var(--ink); box-shadow:3px 4px 0 var(--ink); }
+html[data-theme="sticker"] .wh-hub:active{ transform:translate(calc(-50% + 2px),calc(-50% + 3px)); box-shadow:1px 1px 0 var(--ink); }
+html[data-theme="sticker"] .wh-btn{ background:#fff; border:2.5px solid var(--ink); border-radius:999px; box-shadow:2px 3px 0 var(--ink); }
+html[data-theme="sticker"] .wh-btn.green{ background:#B9DAA5; }
+html[data-theme="sticker"] .wh-btn.yellow{ background:#F6D27A; }
+html[data-theme="sticker"] .wh-btn:active{ transform:translate(2px,3px); box-shadow:0 0 0 var(--ink); }
+html[data-theme="sticker"] .wh-chip{ background:#fff; border:2.5px solid var(--ink); }
+html[data-theme="sticker"] .wh-chip.off{ border-style:dashed; background:transparent; }
+html[data-theme="sticker"] .wh-chip .x{ background:#EFE9DF; }
+html[data-theme="sticker"] .wh-chip .vis{ color:var(--ink); background:#F6D27A; border-radius:8px; padding:0 6px; }
+html[data-theme="sticker"] .wh-divider{ border-top:2px dashed #D9D2CB; }
+html[data-theme="sticker"] .wh-history li{ background:#fff; border:2.5px solid var(--ink); }
+html[data-theme="sticker"] .wh-history li:first-child{ background:#B9DAA5; }
+html[data-theme="sticker"] .wh-overlay{ background:rgba(252,249,242,.85); }
+html[data-theme="sticker"] .wh-result{ background:#fff; border:3px solid var(--ink); border-radius:30px; box-shadow:6px 7px 0 var(--ink); }
+html[data-theme="sticker"] .wh-result::after{ content:""; position:absolute; inset:7px; border:1.5px dashed #D9D2CB; border-radius:22px; pointer-events:none; }
+html[data-theme="sticker"] .wh-tag{ background:#B9DAA5; color:var(--ink); border:2.5px solid var(--ink); }
+html[data-theme="sticker"] .wh-badge{ background:#FFF3D6; border:3px solid var(--ink); box-shadow:3px 4px 0 var(--ink); }
 html[data-theme="sticker"] .toggle-switch{ width:52px; height:30px; border:2.5px solid var(--ink); background:#fff; box-shadow:2px 2px 0 var(--ink); box-sizing:border-box; }
 html[data-theme="sticker"] .toggle-switch.on{ background:#B9DAA5; }
 html[data-theme="sticker"] .toggle-switch .knob{ width:20px; height:20px; top:2px; left:2px; background:#F6D27A; border:2px solid var(--ink); box-sizing:border-box; }
@@ -694,7 +755,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
   <div class="header-row">
     <div class="logo" style="color:var(--rust);"><svg class="i" style="width:22px;height:22px;" aria-hidden="true"><use href="#i-book"/></svg></div>
     <div style="flex:1;">
-      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.15</button></h1>
+      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.16</button></h1>
       <p class="subtitle" id="subtitleText">今天也要好好過生活</p>
       <p class="clock" id="clockText"></p>
     </div>
@@ -752,7 +813,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
 
   <!-- 料理紀錄 -->
   <section class="tabpanel" id="recipes">
-    <div class="seg"><button class="seg-btn active" data-go="recipes" type="button">自己煮</button><button class="seg-btn" data-go="dining" type="button">外食</button></div>
+    <div class="seg"><button class="seg-btn active" data-go="recipes" type="button">自己煮</button><button class="seg-btn" data-go="dining" type="button">外食</button><button class="seg-btn" data-go="wheel" type="button">轉盤</button></div>
     <button class="add-big-btn" id="openFormBtn">＋ 新增料理紀錄</button>
 
     <div class="modal-overlay" id="formModal">
@@ -801,7 +862,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
 
   <!-- 外食紀錄 -->
   <section class="tabpanel" id="dining">
-    <div class="seg"><button class="seg-btn" data-go="recipes" type="button">自己煮</button><button class="seg-btn active" data-go="dining" type="button">外食</button></div>
+    <div class="seg"><button class="seg-btn" data-go="recipes" type="button">自己煮</button><button class="seg-btn active" data-go="dining" type="button">外食</button><button class="seg-btn" data-go="wheel" type="button">轉盤</button></div>
     <button class="add-big-btn" id="openDineBtn" type="button">＋ 新增用餐紀錄</button>
 
     <div class="modal-overlay" id="dineModal">
@@ -831,6 +892,59 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
     <div id="dineList"></div>
 
     <div class="section-card dine-card" id="dineStats" style="display:none;"></div>
+  </section>
+
+  <!-- 晚餐轉盤 -->
+  <section class="tabpanel" id="wheel">
+    <div class="seg"><button class="seg-btn" data-go="recipes" type="button">自己煮</button><button class="seg-btn" data-go="dining" type="button">外食</button><button class="seg-btn active" data-go="wheel" type="button">轉盤</button></div>
+
+    <div class="section-card dine-card wh-blue">
+      <div class="sc-title"><span class="mono-badge c3">轉</span>今晚吃什麼</div>
+      <p class="wh-sub">按中間的按鈕就開始轉</p>
+      <div class="wh-box">
+        <svg class="wh-pointer" viewBox="0 0 60 72" aria-hidden="true"><path d="M30 68 L8 20 Q6 6 20 4 H40 Q54 6 52 20 Z" fill="#e5a297" stroke="#3b3735" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="21" r="7" fill="#fffdf8" stroke="#3b3735" stroke-width="3.5"/></svg>
+        <canvas id="whCanvas" width="820" height="820" aria-label="晚餐轉盤"></canvas>
+        <button class="wh-hub" id="whHub" type="button" aria-label="開始轉">轉！<small>GO</small></button>
+      </div>
+      <button class="add-big-btn" id="whSpinBtn" type="button" style="margin-top:20px;">開始轉轉</button>
+    </div>
+
+    <div class="section-card dine-card">
+      <div class="sc-title"><span class="mono-badge c4">選</span>轉盤選項</div>
+      <p class="wh-sub">點選項可暫時排除今天不想吃的，按 × 刪除。</p>
+      <form class="wh-add" id="whAddForm">
+        <input class="field" id="whNewItem" maxlength="12" placeholder="新增想吃的…" autocomplete="off">
+        <button class="wh-btn green" type="submit">新增</button>
+      </form>
+      <div class="wh-chips" id="whChips"></div>
+      <div class="wh-foot">
+        <span id="whCount"></span>
+        <span class="wh-bt"><button class="wh-btn" id="whAllOn" type="button">全部選回</button><button class="wh-btn yellow" id="whReset" type="button">恢復預設</button></span>
+      </div>
+      <div class="wh-divider"></div>
+      <button class="wh-btn wide" id="whImport" type="button">從外食紀錄加入去過的餐廳</button>
+      <div class="wh-row"><span>本月去過的餐廳自動排除</span><div class="toggle-switch" id="whAutoToggle"><div class="knob"></div></div></div>
+    </div>
+
+    <div class="section-card dine-card">
+      <div class="sc-title"><span class="mono-badge c2">錄</span>最近轉到</div>
+      <ol class="wh-history" id="whHistory"></ol>
+    </div>
+
+    <div class="wh-overlay" id="whOverlay" role="dialog" aria-modal="true">
+      <div class="wh-result">
+        <span class="wh-tag">今晚就吃這個</span>
+        <div class="wh-badge"><svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#3b3735" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 38q4-20 26-20q22 0 26 20z" fill="#fffdf8"/><path d="M24 26q2-4 6-2M44 22q3-2 6 1M36 30q2-3 5-1" fill="none"/><path d="M8 38h64q-2 26-32 30Q10 64 8 38z" fill="#efd38a"/><path d="M28 70h24" fill="none"/><path d="M30 48q0 3 0 0M50 48q0 3 0 0" fill="none" stroke-width="5"/><path d="M36 54q4 4 8 0" fill="none"/><path d="M58 6l-12 22M66 10l-16 20" fill="none"/></g><ellipse cx="24" cy="54" rx="5" ry="3" fill="#e5a297"/><ellipse cx="56" cy="54" rx="5" ry="3" fill="#e5a297"/></svg></div>
+        <div class="wh-food" id="whFood"></div>
+        <div class="wh-msg" id="whMsg"></div>
+        <div class="wh-rbtns">
+          <button class="add-big-btn" id="whOk" type="button">就決定是你了！</button>
+          <button class="wh-btn wide" id="whRecord" type="button">記錄今天吃這個</button>
+          <button class="wh-btn wide" id="whAgain" type="button">再轉一次</button>
+        </div>
+      </div>
+    </div>
+    <canvas class="wh-confetti" id="whConfetti"></canvas>
   </section>
 
   <!-- 採買清單 -->
@@ -1258,6 +1372,7 @@ let defaultPriority = localStorage.getItem(STORAGE_DEFAULT_PRIORITY) || 'normal'
 
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', appTheme === 'warm' ? '' : appTheme);
+  if(typeof whDraw === 'function') whDraw();
 }
 function applyNavIcon(){
   document.getElementById('bottomBar').classList.toggle('no-icon', !navIconOn);
@@ -1275,6 +1390,17 @@ function showToast(msg){
 
 /* ============ 版本紀錄 ============ */
 const CHANGELOG = [
+  {
+    version: 'v7.16',
+    date: '2026-12-04',
+    changes: [
+      '「料理」分頁新增「轉盤」：自己煮｜外食｜轉盤，用晚餐轉盤幫你決定今晚吃什麼',
+      '轉盤選項可新增、刪除、點選暫時排除，並會記住最近轉到的結果',
+      '可一鍵把外食紀錄裡去過的餐廳加進轉盤，本月已去過的餐廳會自動排除，避免重複去',
+      '轉到結果後可直接「記錄今天吃這個」，自動帶入餐廳名稱到外食紀錄',
+      '轉盤配色與字體會跟著四個主題變化，轉盤資料也會包含在匯出備份裡',
+    ],
+  },
   {
     version: 'v7.15',
     date: '2026-11-11',
@@ -1785,8 +1911,9 @@ const subtitles = {
   catcal: '記錄貓咪們的美容保養',
   crochet: '數針數、數行數',
   dining: '記錄去過的餐廳',
+  wheel: '今晚吃什麼',
 };
-const TAB_GROUP = { todo:'todo', shopping:'todo', recipes:'recipes', dining:'recipes' };
+const TAB_GROUP = { todo:'todo', shopping:'todo', recipes:'recipes', dining:'recipes', wheel:'recipes' };
 const lastGroupTab = { todo:'todo', recipes:'recipes' };
 function showTab(tab){
   const navTab = TAB_GROUP[tab] || tab;
@@ -1795,6 +1922,7 @@ function showTab(tab){
   document.querySelectorAll('.tabpanel').forEach(p=>p.classList.toggle('active', p.id===tab));
   document.getElementById('subtitleText').textContent = subtitles[tab] || '';
   if(typeof crWakeSync==='function') crWakeSync();
+  if(tab==='wheel' && typeof whRefresh==='function') whRefresh();
 }
 document.querySelectorAll('.bt-item').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -3585,6 +3713,206 @@ document.getElementById('dineList').addEventListener('click', (e)=>{
 });
 renderDining();
 
+/* ============ 晚餐轉盤 ============ */
+(function(){
+  const DEFAULTS = ["牛肉麵","滷肉飯","水餃","便當","拉麵","咖哩飯","義大利麵","麥當勞","火鍋","炒飯","壽司","鹹酥雞"];
+  const COLORS = ["#efd38a","#fffdf8","#e5a297","#b9d99b","#f3c9c3","#fdf3d8"];
+  const MSGS = ["聽轉盤的準沒錯！","好選擇，肚子已經在叫了","命運的安排，乖乖去吃吧","今天的幸運晚餐出爐～","吃飽飽才有力氣"];
+  const INK = '#3b3735';
+  const K_ITEMS = 'xiaorizi-wheel-items', K_HIST = 'xiaorizi-wheel-history', K_AUTO = 'xiaorizi-wheel-auto';
+  const ld = (k,d)=>{ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
+  const sv = (k,v)=>{ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const $ = id => document.getElementById(id);
+
+  let items = ld(K_ITEMS, DEFAULTS.map(n=>({name:n,on:true})));
+  let hist = ld(K_HIST, []);
+  let auto = ld(K_AUTO, true);
+  let rotation = 0, spinning = false, lastWin = '';
+
+  const canvas = $('whCanvas'), ctx = canvas.getContext('2d');
+
+  // 本月去過的餐廳（來自外食紀錄）
+  function visited(name){
+    const ym = todayStr().slice(0,7), k = dKey(name);
+    return dining.some(r=> dKey(r.name)===k && r.date.startsWith(ym));
+  }
+  const blocked = it => auto && visited(it.name);
+  const isOn = it => it.on && !blocked(it);
+  const active = () => items.filter(isOn);
+  const colorOf = (i,n)=>{ let c = COLORS[i%COLORS.length]; if(n>1 && i===n-1 && n%COLORS.length===1) c = COLORS[2]; return c; };
+  const esc = t => String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function save(){ sv(K_ITEMS, items); sv(K_HIST, hist); sv(K_AUTO, auto); }
+
+  function drawWheel(){
+    const W = canvas.width, c = W/2-6, R = W/2-34;
+    const FONT = getComputedStyle(document.body).fontFamily || 'sans-serif';
+    const sticker = document.documentElement.getAttribute('data-theme') === 'sticker';
+    const shadowColor = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || INK).trim() || INK;
+    ctx.clearRect(0,0,W,W);
+    if(sticker){ ctx.beginPath(); ctx.arc(c+12,c+16,R+6,0,Math.PI*2); ctx.fillStyle = shadowColor; ctx.fill(); }
+    const list = active();
+    ctx.save(); ctx.translate(c,c); ctx.rotate(rotation);
+    if(list.length===0){
+      ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fillStyle = '#fffdf8'; ctx.fill();
+    } else {
+      const n = list.length, step = Math.PI*2/n;
+      for(let i=0;i<n;i++){
+        const s0 = -Math.PI/2+i*step-step/2;
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R,s0,s0+step); ctx.closePath();
+        ctx.fillStyle = colorOf(i,n); ctx.fill();
+      }
+      for(let i=0;i<n;i++){
+        const s0 = -Math.PI/2+i*step-step/2;
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(s0)*R, Math.sin(s0)*R);
+        ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(0,0,R-20,0,Math.PI*2);
+      ctx.setLineDash([14,12]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke(); ctx.setLineDash([]);
+      for(let i=0;i<n;i++){
+        ctx.save(); ctx.rotate(i*step);
+        const chars = [...list[i].name];
+        const size = Math.max(24, Math.min(44, 300/n+18, (R*0.56)/Math.max(chars.length,1)));
+        ctx.font = `700 ${size}px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const startR = R*0.36, endR = R*0.86;
+        const gap = Math.min(size*1.05, (endR-startR)/chars.length);
+        const total = gap*(chars.length-1), base = (startR+endR)/2-total/2;
+        chars.forEach((ch,k)=> ctx.fillText(ch, 0, -(base+total-k*gap)));
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(c,c,R,0,Math.PI*2); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+    if(list.length===0){
+      ctx.fillStyle = '#6f6862'; ctx.font = `700 34px ${FONT}`; ctx.textAlign = 'center';
+      ctx.fillText('先新增選項喔', c, c+R*0.62);
+    }
+  }
+
+  function renderChips(){
+    const box = $('whChips'); box.innerHTML = '';
+    const n = active().length; let ai = 0;
+    items.forEach((it,idx)=>{
+      const b = blocked(it), on = it.on && !b;
+      const el = document.createElement('span');
+      el.className = 'wh-chip' + (on ? '' : ' off');
+      const dot = document.createElement('span'); dot.className = 'dot';
+      dot.style.background = on ? colorOf(ai++, n) : '#ddd';
+      el.appendChild(dot);
+      el.appendChild(document.createTextNode(it.name));
+      if(b && it.on){ const v = document.createElement('span'); v.className = 'vis'; v.textContent = '本月去過'; el.appendChild(v); }
+      el.onclick = ()=>{
+        if(spinning) return;
+        if(b){ showToast('本月已去過，已自動排除'); return; }
+        it.on = !it.on; save(); refresh();
+      };
+      const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label','刪除'+it.name);
+      x.onclick = e=>{ e.stopPropagation(); if(spinning) return; items.splice(idx,1); save(); refresh(); };
+      el.appendChild(x); box.appendChild(el);
+    });
+    $('whCount').textContent = `轉盤上有 ${n} 個選項`;
+    const dis = n < 2;
+    $('whSpinBtn').disabled = dis; $('whHub').disabled = dis;
+    $('whAutoToggle').classList.toggle('on', !!auto);
+  }
+  function renderHistory(){
+    const ol = $('whHistory');
+    ol.innerHTML = hist.length ? hist.map(h=>`<li>${esc(h)}</li>`).join('') : '<p class="wh-empty">還沒有紀錄，轉一下吧！</p>';
+  }
+  function refresh(){ drawWheel(); renderChips(); renderHistory(); }
+
+  function spin(){
+    const list = active();
+    if(spinning || list.length<2) return;
+    spinning = true;
+    const n = list.length, step = Math.PI*2/n;
+    const win = Math.floor(Math.random()*n);
+    const target = -win*step + (Math.random()-.5)*step*0.7;
+    const cur = ((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+    let delta = target-cur; while(delta<0) delta += Math.PI*2;
+    const total = delta + Math.PI*2*(6+Math.floor(Math.random()*3));
+    const start = rotation, dur = 4600, t0 = performance.now();
+    const ease = t=>1-Math.pow(1-t,4);
+    (function frame(now){
+      const t = Math.min(1,(now-t0)/dur);
+      rotation = start+total*ease(t); drawWheel();
+      if(t<1) requestAnimationFrame(frame);
+      else { spinning = false; showResult(list[win].name); }
+    })(t0);
+  }
+
+  function showResult(name){
+    lastWin = name;
+    $('whFood').textContent = name;
+    $('whMsg').textContent = MSGS[Math.floor(Math.random()*MSGS.length)];
+    $('whOverlay').classList.add('show');
+    hist.unshift(name); hist = hist.slice(0,8); save(); renderHistory();
+    confetti();
+  }
+  function closeResult(){ $('whOverlay').classList.remove('show'); }
+
+  function confetti(){
+    const cv = $('whConfetti'), cx = cv.getContext('2d');
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    const cols = ['#efd38a','#e5a297','#b9d99b','#b0d0e3','#f3c9c3'];
+    const ps = Array.from({length:80},()=>({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,
+      r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],rot:Math.random()*6,s:Math.random()<.5}));
+    let f = 0;
+    (function loop(){
+      cx.clearRect(0,0,cv.width,cv.height);
+      ps.forEach(p=>{ p.vy += .35; p.x += p.vx; p.y += p.vy; p.rot += .1;
+        cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.strokeStyle = INK; cx.lineWidth = 2;
+        if(p.s){ cx.beginPath(); cx.arc(0,0,p.r,0,Math.PI*2); cx.fill(); cx.stroke(); }
+        else { cx.fillRect(-p.r,-p.r/2,p.r*2,p.r); cx.strokeRect(-p.r,-p.r/2,p.r*2,p.r); }
+        cx.restore(); });
+      if(++f<110) requestAnimationFrame(loop); else cx.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+
+  $('whSpinBtn').onclick = spin;
+  $('whHub').onclick = spin;
+  $('whOk').onclick = closeResult;
+  $('whAgain').onclick = ()=>{ closeResult(); setTimeout(spin,200); };
+  $('whOverlay').onclick = e=>{ if(e.target.id==='whOverlay') closeResult(); };
+  // 轉完直接記錄到外食紀錄
+  $('whRecord').onclick = ()=>{
+    const name = lastWin; closeResult();
+    showTab('dining');
+    setTimeout(()=>{
+      openDineForm(null);
+      $('d-name').value = name;
+      updateDineHint();
+    }, 200);
+  };
+  $('whAddForm').onsubmit = e=>{
+    e.preventDefault();
+    const inp = $('whNewItem'), v = inp.value.trim();
+    if(!v || spinning) return;
+    if(!items.some(i=>dKey(i.name)===dKey(v))) items.push({name:v,on:true});
+    inp.value = ''; inp.blur(); save(); refresh();
+  };
+  $('whAllOn').onclick = ()=>{ if(spinning) return; items.forEach(i=>i.on = true); save(); refresh(); };
+  $('whReset').onclick = ()=>{ if(spinning) return; items = DEFAULTS.map(n=>({name:n,on:true})); save(); refresh(); };
+  $('whAutoToggle').onclick = ()=>{ auto = !auto; save(); refresh(); };
+  // 從外食紀錄匯入去過的餐廳（依去過的次數排序）
+  $('whImport').onclick = ()=>{
+    if(spinning) return;
+    const freq = {};
+    dining.forEach(r=>{ const k = dKey(r.name); if(!freq[k]) freq[k] = {name:r.name, n:0}; freq[k].n++; });
+    const list = Object.values(freq).sort((a,b)=>b.n-a.n);
+    if(!list.length){ showToast('外食紀錄還沒有餐廳'); return; }
+    let added = 0;
+    list.forEach(x=>{ if(!items.some(i=>dKey(i.name)===dKey(x.name))){ items.push({name:x.name,on:true}); added++; } });
+    save(); refresh();
+    showToast(added ? `已加入 ${added} 間餐廳` : '去過的餐廳都已經在轉盤上了');
+  };
+
+  window.whDraw = drawWheel;
+  window.whRefresh = refresh;
+  window.whReload = ()=>{ items = ld(K_ITEMS, DEFAULTS.map(n=>({name:n,on:true}))); hist = ld(K_HIST, []); auto = ld(K_AUTO, true); refresh(); };
+  refresh();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawWheel);
+})();
+
 /* ============ 鉤織計數 ============ */
 const STORAGE_CROCHET = 'xiaorizi-crochet';
 let crochet = { stitch:0, row:0, wake:true };
@@ -4062,11 +4390,11 @@ document.getElementById('importFileInput').addEventListener('change', (e)=>{
 document.getElementById('clearLocalDataBtn').addEventListener('click', ()=>{
   const ok = confirm('這會清除手機本機上的所有資料（料理、記帳、採買、待辦），且無法復原！雲端試算表的資料不會受影響，事後可以用「從雲端還原資料」拿回來。確定要清除嗎？');
   if(!ok) return;
-  [STORAGE_RECIPES, STORAGE_SHOPPING, STORAGE_EXPENSES, STORAGE_CATEGORIES, STORAGE_PAYMENTS, STORAGE_TODOS, STORAGE_DINING].forEach(k=>localStorage.removeItem(k));
+  [STORAGE_RECIPES, STORAGE_SHOPPING, STORAGE_EXPENSES, STORAGE_CATEGORIES, STORAGE_PAYMENTS, STORAGE_TODOS, STORAGE_DINING, 'xiaorizi-wheel-items', 'xiaorizi-wheel-history', 'xiaorizi-wheel-auto'].forEach(k=>localStorage.removeItem(k));
   recipes = []; shopping = []; expenses = []; todos = []; dining = [];
   categories = ['飼料','醫療','用品']; payments = ['現金','信用卡'];
   saveCategories(); savePayments();
-  renderRecipes(); renderShopping(); renderCategoryChips(); renderExpenses(); renderTodos(); renderReminders(); renderHome(); renderDining();
+  renderRecipes(); renderShopping(); renderCategoryChips(); renderExpenses(); renderTodos(); renderReminders(); renderHome(); renderDining(); if(typeof whReload==='function') whReload();
   settingsModalEl.classList.remove('show');
   showToast('已清除本機資料');
 });
