@@ -473,7 +473,7 @@ textarea.field{ min-height:56px; resize:vertical; }
 .cat-chip-select.active{ border-color:var(--ink); font-weight:600; }
 .cat-dot-sw{ width:11px; height:11px; border-radius:50%; flex-shrink:0; }
 .cat-avatar-img{ border-radius:50%; object-fit:cover; flex-shrink:0; display:block; }
-.cal-avatar-dot{ width:13px; height:13px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.cal-avatar-dot{ width:15px; height:15px; border-radius:50%; object-fit:cover; flex-shrink:0; }
 
 .day-log-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--cardBorder); }
 .day-log-row:last-child{ border-bottom:none; }
@@ -755,7 +755,7 @@ html[data-theme="sticker"] .bt-badge{ background:#F2A497; color:var(--ink); bord
   <div class="header-row">
     <div class="logo" style="color:var(--rust);"><svg class="i" style="width:22px;height:22px;" aria-hidden="true"><use href="#i-book"/></svg></div>
     <div style="flex:1;">
-      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.16</button></h1>
+      <h1>小日子 <button class="ver-badge" id="verBadgeBtn">v7.17</button></h1>
       <p class="subtitle" id="subtitleText">今天也要好好過生活</p>
       <p class="clock" id="clockText"></p>
     </div>
@@ -1390,6 +1390,13 @@ function showToast(msg){
 
 /* ============ 版本紀錄 ============ */
 const CHANGELOG = [
+  {
+    version: 'v7.17',
+    date: '2026-12-08',
+    changes: [
+      '貓咪的「調色盤」顏色現在會顯示：大頭照外圈與日曆小圓點都會套上該貓咪的顏色',
+    ]
+  },
   {
     version: 'v7.16',
     date: '2026-12-04',
@@ -3144,7 +3151,7 @@ const CAT_COLOR_PALETTE = ['#C1622C','#7C8B5E','#5C7FA6','#C1453D','#D9A23D','#8
 function catAvatarHtml(cat, size){
   if(!cat) return `<span class="cat-dot-sw" style="background:#999; width:${size}px; height:${size}px;"></span>`;
   return cat.avatar
-    ? `<img src="${cat.avatar}" class="cat-avatar-img" style="width:${size}px; height:${size}px;" alt="${cat.name}">`
+    ? `<img src="${cat.avatar}" class="cat-avatar-img" style="width:${size}px; height:${size}px; box-sizing:border-box; border:3px solid ${cat.color||'#999'};" alt="${cat.name}">`
     : `<span class="cat-dot-sw" style="background:${cat.color}; width:${size}px; height:${size}px;"></span>`;
 }
 
@@ -3209,7 +3216,7 @@ function renderCatCalendar(){
         const cat = cats.find(c=>c.id===cid);
         if(!cat) return '';
         return cat.avatar
-          ? `<img src="${cat.avatar}" class="cal-avatar-dot" alt="${cat.name}">`
+          ? `<img src="${cat.avatar}" class="cal-avatar-dot" style="box-sizing:border-box; border:2px solid ${cat.color||'#999'};" alt="${cat.name}">`
           : `<span class="cal-dot" style="background:${cat.color};"></span>`;
       }).join('');
       const classes = ['cal-cell'];
